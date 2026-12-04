@@ -84,6 +84,18 @@ input[type="date"]::-webkit-date-and-time-value { color: var(--text); min-height
 .perfil-apagar { display: block; margin: 22px auto 0; background: none; border: none; color: #C00; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 8px; }
 .btn-perigo { display: block; width: 100%; background: #C62828; color: #fff; border: none; border-radius: 12px; padding: 15px; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 900; cursor: pointer; }
 .btn-perigo:disabled { opacity: .6; }
+.lanc { margin: 12px 16px 0; background: #E3EFE9; border: 1.5px solid var(--green); border-radius: 14px; padding: 13px 16px; display: none; align-items: center; gap: 12px; }
+.lanc.show { display: flex; }
+.lanc.hoje { background: var(--green); }
+.lanc-icone { font-size: 28px; flex-shrink: 0; }
+.lanc-rot { font-family: 'Nunito', sans-serif; font-size: 10.5px; font-weight: 900; letter-spacing: .6px; color: var(--green); opacity: .8; }
+.lanc-tit { font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 900; color: var(--green); line-height: 1.25; }
+.lanc-txt { font-size: 12px; color: #555; margin-top: 2px; line-height: 1.45; }
+.lanc.hoje .lanc-rot, .lanc.hoje .lanc-tit { color: #fff; }
+.lanc.hoje .lanc-txt { color: rgba(255,255,255,.85); }
+#screen-registo .lanc { margin: -12px 0 20px; }
+.res-desconto { margin: -4px 20px 12px; background: #E3EFE9; color: var(--green); border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 600; display: none; }
+.res-desconto.show { display: block; }
 .perfil-oferta { margin: 12px 16px 0; background: var(--yellow); border-radius: 14px; padding: 16px 18px; display: none; align-items: center; gap: 14px; }
 .perfil-oferta.show { display: flex; }
 .perfil-oferta-icone { font-size: 36px; flex-shrink: 0; }
@@ -296,6 +308,12 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
   <div class="reg-logo"><img src="logo-transparente.png" alt="Hã"></div>
   <div class="reg-title">Clube de Fidelização</div>
   <div class="reg-sub">Regista-te e começa a acumular refeições</div>
+  <div class="lanc" id="lanc-registo">
+    <div class="lanc-icone">🎉</div>
+    <div><div class="lanc-rot">OFERTA DE LANÇAMENTO</div>
+      <div class="lanc-tit">Regista-te e ganha 10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª</div>
+      <div class="lanc-txt">Na sala e no take away, até 28 de Fevereiro.</div></div>
+  </div>
   <div class="msg-error" id="reg-error"></div>
   <div class="form-row">
     <div class="field"><label>Nome</label><input type="text" id="f-nome" placeholder="João" autocomplete="given-name"></div>
@@ -359,6 +377,12 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
     <div class="lc-foot">
       <div class="lc-foot-count" id="progress">0 / 10</div>
     </div>
+  </div>
+  <div class="lanc" id="lanc-clube">
+    <div class="lanc-icone">🌙</div>
+    <div><div class="lanc-rot">OFERTA DE LANÇAMENTO</div>
+      <div class="lanc-tit" id="lanc-clube-tit"></div>
+      <div class="lanc-txt" id="lanc-clube-txt"></div></div>
   </div>
   <div class="free-meal" id="free-meal" role="button" onclick="goTo('perfil')">
     <div class="free-meal-icon">🎁</div>
@@ -429,6 +453,12 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
       <div class="perfil-oferta-txt" id="perfil-oferta-txt"></div>
     </div>
   </div>
+  <div class="lanc" id="lanc-perfil">
+    <div class="lanc-icone">🌙</div>
+    <div><div class="lanc-rot">A TUA VANTAGEM</div>
+      <div class="lanc-tit">10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª</div>
+      <div class="lanc-txt">Na sala e no take away, até 28 de Fevereiro. Mostra o teu cartão do Clube ao empregado.</div></div>
+  </div>
   <a class="perfil-review" id="perfil-review" target="_blank" rel="noopener" style="display:none">
     <div style="font-size:24px">⭐</div>
     <div><strong>Avalia-nos no Google</strong><span>Gostaste? A tua opinião ajuda-nos muito</span></div>
@@ -463,6 +493,7 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
     <textarea class="res-notas" id="res-notas" maxlength="300"></textarea>
     <label class="res-alerta res-hora-rot" for="res-hora">A que horas vens levantar o teu pedido? <span style="color:#C00">*</span></label>
     <select class="res-hora" id="res-hora" required></select>
+    <div class="res-desconto" id="res-desconto">🌙 Tens 10% de desconto nesta noite (oferta de lançamento). É descontado quando pagares na loja: mostra o teu cartão do Clube.</div>
     <div class="msg-error" id="res-erro" style="margin:0 16px 12px"></div>
     <button class="btn-main res-btn" id="btn-enviar" onclick="enviarPedido()">Enviar pedido</button>
     <button class="res-voltar" onclick="goTo('pedido')">← Voltar ao menu</button>
@@ -687,7 +718,34 @@ function mostrarOferta(o) {
 }
 function fecharOferta() { document.getElementById('oferta-fundo').classList.remove('show'); }
 
+// ── OFERTA DE LANÇAMENTO: 10% nas noites de 2ª a 5ª (sala e take away), até 28 de Fevereiro ──
+const LANCAMENTO_FIM = '2027-02-28';                 // último dia (inclusive), hora de Lisboa
+const LANCAMENTO_NOITE = '19:00';                    // a noite começa aqui
+function lisboaHoje() {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date());
+  const v = t => (p.find(x => x.type === t) || {}).value;
+  return { data: v('year') + '-' + v('month') + '-' + v('day'), semana: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(v('weekday')) };
+}
+function lancamentoAtivo() { return lisboaHoje().data <= LANCAMENTO_FIM; }
+function lancamentoHoje() { const h = lisboaHoje(); return h.data <= LANCAMENTO_FIM && h.semana >= 1 && h.semana <= 4; }
+function renderLancamento() {
+  const ativo = lancamentoAtivo(), hoje = lancamentoHoje();
+  ['lanc-registo', 'lanc-clube', 'lanc-perfil'].forEach(id => document.getElementById(id).classList.toggle('show', ativo));
+  const c = document.getElementById('lanc-clube');
+  c.classList.toggle('hoje', hoje);
+  document.getElementById('lanc-clube-tit').textContent = hoje ? 'Hoje à noite tens 10% de desconto' : '10% de desconto nas noites de 2ª\u00a0a\u00a05ª';
+  document.getElementById('lanc-clube-txt').textContent = hoje
+    ? 'A partir das 19h, na sala e no take away. Mostra este cartão ao empregado.'
+    : 'Na sala e no take away, até 28 de Fevereiro. Mostra este cartão ao empregado.';
+}
+function atualizarDescontoPedido() {
+  const h = document.getElementById('res-hora').value;
+  document.getElementById('res-desconto').classList.toggle('show', lancamentoHoje() && !!h && h >= LANCAMENTO_NOITE);
+}
+renderLancamento();
+
 function renderCartao() {
+  renderLancamento();
   document.getElementById('greeting').textContent = 'Olá, ' + S.nome;
   document.getElementById('card-name').textContent = S.nome + ' ' + S.apelido;
   document.getElementById('progress').textContent = S.visitas + ' / 10';
@@ -1339,6 +1397,7 @@ function renderResumo() {
       '<div class="res-sub">' + eur(unitCents(it, ln.o) * q) + '</div></div>';
   }).join('');
   document.getElementById('res-total').textContent = eur(cartCentimos());
+  atualizarDescontoPedido();
 }
 
 function atualizarBarra(ecra) {
@@ -1471,9 +1530,10 @@ function prepararHoras() {
   horas.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h.replace(':', 'h'); sel.appendChild(o); });
   sel.value = horas.indexOf(antes) >= 0 ? antes : '';
   sel.classList.remove('falta');
+  atualizarDescontoPedido();
 }
 
-document.getElementById('res-hora').addEventListener('change', e => e.target.classList.remove('falta'));
+document.getElementById('res-hora').addEventListener('change', e => { e.target.classList.remove('falta'); atualizarDescontoPedido(); });
 
 async function enviarPedido() {
   const err = document.getElementById('res-erro');

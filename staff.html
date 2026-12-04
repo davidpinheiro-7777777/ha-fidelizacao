@@ -306,6 +306,14 @@ function atualizarAvisos() {
   document.title = (n > 0 ? '(' + n + ') ' : '') + 'Hã — Staff';
 }
 
+// Oferta de lançamento: 10% nas noites de 2ª a 5ª (a partir das 19h), até 28 de Fevereiro. Os pedidos são do dia.
+function descontoLancamento(hora) {
+  var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date());
+  var v = function(t) { var x = p.filter(function(y) { return y.type === t; })[0]; return x ? x.value : ''; };
+  var dia = ['Mon','Tue','Wed','Thu'].indexOf(v('weekday')) >= 0;
+  return dia && (v('year') + '-' + v('month') + '-' + v('day')) <= '2027-02-28' && String(hora) >= '19:00';
+}
+
 function el(tag, cls, texto) {
   var e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -323,7 +331,7 @@ function cartao(p) {
   if (!feito) cab.appendChild(el('span', 'o-novo', 'NOVO'));
   cab.appendChild(el('span', 'o-total', p.total + '€'));
   c.appendChild(cab);
-  if (p.levantamento) c.appendChild(el('div', 'o-levantar', '🛍️ Levanta às ' + p.levantamento));
+  if (p.levantamento) c.appendChild(el('div', 'o-levantar', '🛍️ Levanta às ' + p.levantamento + (descontoLancamento(p.levantamento) ? '  ·  🌙 10% Clube' : '')));
   var ul = el('ul', 'o-itens');
   (p.itens || []).forEach(function(i) {
     var li = el('li');
