@@ -316,7 +316,7 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
     <div class="lanc-icone">🎉</div>
     <div><div class="lanc-rot">OFERTA DE LANÇAMENTO</div>
       <div class="lanc-tit">Regista-te e ganha 10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª&nbsp;feira</div>
-      <div class="lanc-txt">Na sala e no take away, até 28 de Fevereiro.</div></div>
+      <div class="lanc-txt">Na sala e no take away, até 31 de Janeiro.</div></div>
   </div>
   <div class="msg-error" id="reg-error"></div>
   <div class="form-row">
@@ -461,7 +461,7 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
     <div class="lanc-icone">🌙</div>
     <div><div class="lanc-rot">A TUA VANTAGEM</div>
       <div class="lanc-tit">10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª&nbsp;feira</div>
-      <div class="lanc-txt">Na sala e no take away, até 28 de Fevereiro. Mostra o teu cartão do Clube ao empregado.</div></div>
+      <div class="lanc-txt">Na sala e no take away, até 31 de Janeiro. Mostra o teu cartão do Clube ao empregado.</div></div>
   </div>
   <a class="perfil-review" id="perfil-review" target="_blank" rel="noopener" style="display:none">
     <div style="font-size:24px">⭐</div>
@@ -732,8 +732,8 @@ function mostrarOferta(o) {
 }
 function fecharOferta() { document.getElementById('oferta-fundo').classList.remove('show'); }
 
-// ── OFERTA DE LANÇAMENTO: 10% nas noites de 2ª a 5ª (sala e take away), até 28 de Fevereiro ──
-const LANCAMENTO_FIM = '2027-02-28';                 // último dia (inclusive), hora de Lisboa
+// ── OFERTA DE LANÇAMENTO: 10% nas noites de 2ª a 5ª (sala e take away), até 31 de Janeiro ──
+const LANCAMENTO_FIM = '2027-01-31';                 // último dia (inclusive), hora de Lisboa
 const LANCAMENTO_NOITE = '19:00';                    // a noite começa aqui
 function lisboaHoje() {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(new Date());
@@ -750,7 +750,7 @@ function renderLancamento() {
   document.getElementById('lanc-clube-tit').textContent = hoje ? 'Hoje à noite tens 10% de desconto' : '10% de desconto nas noites de 2ª\u00a0a\u00a05ª\u00a0feira';
   document.getElementById('lanc-clube-txt').textContent = hoje
     ? 'A partir das 19h, na sala e no take away. Mostra este cartão ao empregado.'
-    : 'Na sala e no take away, até 28 de Fevereiro. Mostra este cartão ao empregado.';
+    : 'Na sala e no take away, até 31 de Janeiro. Mostra este cartão ao empregado.';
 }
 function atualizarDescontoPedido() {
   const h = document.getElementById('res-hora').value;
