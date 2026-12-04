@@ -311,7 +311,7 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
   <div class="lanc" id="lanc-registo">
     <div class="lanc-icone">🎉</div>
     <div><div class="lanc-rot">OFERTA DE LANÇAMENTO</div>
-      <div class="lanc-tit">Regista-te e ganha 10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª</div>
+      <div class="lanc-tit">Regista-te e ganha 10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª&nbsp;feira</div>
       <div class="lanc-txt">Na sala e no take away, até 28 de Fevereiro.</div></div>
   </div>
   <div class="msg-error" id="reg-error"></div>
@@ -456,7 +456,7 @@ body.a-instalar .bottom-nav, body.a-instalar #install-banner, body.a-instalar .c
   <div class="lanc" id="lanc-perfil">
     <div class="lanc-icone">🌙</div>
     <div><div class="lanc-rot">A TUA VANTAGEM</div>
-      <div class="lanc-tit">10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª</div>
+      <div class="lanc-tit">10% de desconto nas noites de 2ª&nbsp;a&nbsp;5ª&nbsp;feira</div>
       <div class="lanc-txt">Na sala e no take away, até 28 de Fevereiro. Mostra o teu cartão do Clube ao empregado.</div></div>
   </div>
   <a class="perfil-review" id="perfil-review" target="_blank" rel="noopener" style="display:none">
@@ -733,7 +733,7 @@ function renderLancamento() {
   ['lanc-registo', 'lanc-clube', 'lanc-perfil'].forEach(id => document.getElementById(id).classList.toggle('show', ativo));
   const c = document.getElementById('lanc-clube');
   c.classList.toggle('hoje', hoje);
-  document.getElementById('lanc-clube-tit').textContent = hoje ? 'Hoje à noite tens 10% de desconto' : '10% de desconto nas noites de 2ª\u00a0a\u00a05ª';
+  document.getElementById('lanc-clube-tit').textContent = hoje ? 'Hoje à noite tens 10% de desconto' : '10% de desconto nas noites de 2ª\u00a0a\u00a05ª\u00a0feira';
   document.getElementById('lanc-clube-txt').textContent = hoje
     ? 'A partir das 19h, na sala e no take away. Mostra este cartão ao empregado.'
     : 'Na sala e no take away, até 28 de Fevereiro. Mostra este cartão ao empregado.';
